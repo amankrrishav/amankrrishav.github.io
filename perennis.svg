@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 128 128" role="img" aria-label="Perennis orbital trajectory">
+  <defs>
+    <linearGradient id="m" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#a7f3d0"/>
+      <stop offset="50%" stop-color="#52bfa9"/>
+      <stop offset="100%" stop-color="#2b7a75"/>
+    </linearGradient>
+    <linearGradient id="a" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2b7a75"/>
+      <stop offset="55%" stop-color="#38d9be"/>
+      <stop offset="100%" stop-color="#7efce4"/>
+    </linearGradient>
+    <path id="c" d="M7 86C15 83 21 72 32 70C41 67 46 78 55 75C60 74 62 66 64 64C69 60 71 59 78 55C90 52 103 42 121 29"/>
+  </defs>
+  <style>
+    .outer,.inner,.core{transform-box:view-box;transform-origin:64px 64px}
+    .outer{animation:cw 38s linear infinite}
+    .inner{animation:ccw 13s linear infinite}
+    .core{animation:cw 8s linear infinite}
+    .sig{stroke-dasharray:18 120;animation:flow 3s linear infinite}
+    @keyframes cw{to{transform:rotate(360deg)}}
+    @keyframes ccw{to{transform:rotate(-360deg)}}
+    @keyframes flow{from{stroke-dashoffset:18}to{stroke-dashoffset:-120}}
+    @media (prefers-reduced-motion:reduce){.outer,.inner,.core,.sig{animation:none}}
+  </style>
+  <g class="outer" fill="none" stroke="url(#m)" stroke-linejoin="round">
+    <circle cx="64" cy="64" r="56" stroke-width="2.8" opacity=".62"/>
+    <ellipse cx="64" cy="64" rx="56" ry="23" transform="rotate(60 64 64)" stroke-width="2.4" opacity=".52"/>
+    <ellipse cx="64" cy="64" rx="56" ry="23" transform="rotate(-60 64 64)" stroke-width="2.4" opacity=".52"/>
+  </g>
+  <g class="inner" fill="none" stroke="url(#m)" stroke-linejoin="round">
+    <path d="M64 26L97 45V83L64 102L31 83V45Z" stroke-width="3.2" opacity=".88"/>
+    <g fill="#5eead4" stroke="none">
+      <circle cx="64" cy="26" r="3.2"/>
+      <circle cx="97" cy="45" r="3.2"/>
+      <circle cx="97" cy="83" r="3.2"/>
+      <circle cx="64" cy="102" r="3.2"/>
+      <circle cx="31" cy="83" r="3.2"/>
+      <circle cx="31" cy="45" r="3.2"/>
+    </g>
+  </g>
+  <g class="core" fill="none" stroke="#45c4ad" stroke-linejoin="round">
+    <path d="M64 46L80 55V73L64 82L48 73V55Z" stroke-width="3.4" opacity=".9"/>
+  </g>
+  <g fill="none">
+    <use href="#c" stroke="#2dd4bf" stroke-width="11" stroke-linecap="round" opacity=".2"/>
+    <use href="#c" stroke="url(#a)" stroke-width="5.5" stroke-linecap="round"/>
+    <path class="sig" pathLength="100" d="M7 86C15 83 21 72 32 70C41 67 46 78 55 75C60 74 62 66 64 64C69 60 71 59 78 55C90 52 103 42 121 29" stroke="#e6fff9" stroke-width="4" stroke-linecap="round"/>
+    <g fill="#6ff7df" stroke="#164240" stroke-width="1.8">
+      <circle cx="7" cy="86" r="3.8"/>
+      <circle cx="55" cy="75" r="3.5"/>
+      <circle cx="121" cy="29" r="3.8"/>
+    </g>
+  </g>
+  <circle cx="64" cy="64" r="4.4" fill="#6ff7df" stroke="#164240" stroke-width="1.8"/>
+</svg>

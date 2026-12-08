@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#08131c" />
+    <meta
+      name="description"
+      content="Aman Kumar Rishav (odysseius) — CSE (Data Science) student at Sir M. Visvesvaraya Institute of Technology, Bengaluru."
+    />
+    <meta property="og:title" content="amankrrishav@odysseius" />
+    <meta
+      property="og:description"
+      content="CSE (Data Science) student at Sir M. Visvesvaraya Institute of Technology, Bengaluru. Backend Systems, LLM Evals & Agents."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://amankrrishav.github.io/" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="amankrrishav@odysseius" />
+    <meta
+      name="twitter:description"
+      content="CSE (Data Science) student at Sir M. Visvesvaraya Institute of Technology, Bengaluru."
+    />
+    <link rel="canonical" href="https://amankrrishav.github.io/" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2308131c'/%3E%3Crect x='1' y='1' width='30' height='30' rx='6' fill='none' stroke='%23243b4d' stroke-width='1.5'/%3E%3Ctext x='6' y='21.5' font-family='ui-monospace,monospace' font-size='14' font-weight='700' fill='%232dd4bf'%3E%26gt;_%3C/text%3E%3C/svg%3E"
+    />
+    <title>amankrrishav@odysseius</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg-page: #08131c;
+        --bg-terminal: #0a1722;
+        --bg-header: #0d1d2b;
+        --border-terminal: rgba(73, 166, 211, 0.18);
+        --text-primary: #dce4ec;
+        --text-strong: #f1f5f9;
+        --text-muted: #9fb0bf;
+        --prompt-user: #49a6d3;
+        --prompt-tilde: #e25582;
+        --output-root: #e08a2e;
+        --output-file: #e83e8c;
+        --var-key: #8fd14f;
+        --link: #2fb4d4;
+        --link-hover: #67d4ef;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        min-height: 100%;
+        background-color: var(--bg-page);
+        color: var(--text-primary);
+        font-family: 'Source Code Pro', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+          'Liberation Mono', 'Courier New', monospace;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      .page-shell {
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        padding: 2.25rem 1.25rem 3.5rem;
+      }
+
+      .terminal-window {
+        width: 100%;
+        max-width: 880px;
+        background-color: var(--bg-terminal);
+        border: 1px solid var(--border-terminal);
+        border-radius: 10px;
+        box-shadow: 0 24px 64px rgba(0, 0, 0, 0.52);
+        overflow: hidden;
+        transform-origin: top center;
+        animation: windowDropDown 480ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+
+      @keyframes windowDropDown {
+        0% {
+          opacity: 0;
+          transform: translateY(-28px);
+          clip-path: inset(0 0 100% 0 round 10px);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0);
+          clip-path: inset(0 0 0% 0 round 10px);
+        }
+      }
+
+      .terminal-chrome {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.65rem 1rem;
+        background-color: var(--bg-header);
+        border-bottom: 1px solid rgba(73, 166, 211, 0.12);
+        user-select: none;
+      }
+
+      .terminal-dots {
+        display: flex;
+        align-items: center;
+        gap: 0.45rem;
+      }
+
+      .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        opacity: 0.85;
+      }
+
+      .dot-red {
+        background-color: #e06c75;
+      }
+
+      .dot-yellow {
+        background-color: #e5c07b;
+      }
+
+      .dot-green {
+        background-color: #98c379;
+      }
+
+      .terminal-title {
+        font-size: 0.78rem;
+        color: var(--text-muted);
+        letter-spacing: 0.02em;
+      }
+
+      .terminal-spacer {
+        width: 44px;
+      }
+
+      .terminal-body {
+        padding: 1.75rem 2rem 2.25rem;
+        font-size: 0.96rem;
+        line-height: 1.6;
+      }
+
+      .line-row {
+        animation: lineFadeIn 150ms ease-out forwards;
+        word-break: break-word;
+      }
+
+      @keyframes lineFadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(-3px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .prompt-line {
+        margin-top: 0.15rem;
+      }
+
+      .block-gap {
+        height: 1rem;
+      }
+
+      .prompt-user {
+        color: var(--prompt-user);
+      }
+
+      .prompt-colon,
+      .prompt-dollar {
+        color: var(--text-primary);
+      }
+
+      .prompt-tilde {
+        color: var(--prompt-tilde);
+      }
+
+      .command-text,
+      .var-value,
+      .project-date,
+      .project-summary {
+        color: var(--text-primary);
+      }
+
+      .output-root {
+        color: var(--output-root);
+      }
+
+      .output-uname {
+        color: var(--text-strong);
+        font-weight: 600;
+      }
+
+      .output-file {
+        color: var(--output-file);
+        font-weight: 700;
+      }
+
+      .section-bar,
+      .section-heading {
+        color: var(--text-primary);
+        letter-spacing: 0.04em;
+      }
+
+      .var-key {
+        color: var(--var-key);
+      }
+
+      .terminal-link {
+        color: var(--link);
+        text-decoration: none;
+        transition: color 140ms ease, text-decoration-color 140ms ease;
+      }
+
+      .terminal-link:hover,
+      .terminal-link:focus-visible {
+        color: var(--link-hover);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        outline: none;
+      }
+
+      .contact-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+      }
+
+      .cursor-block {
+        display: inline-block;
+        width: 0.55em;
+        height: 1.05em;
+        vertical-align: -0.16em;
+        margin-left: 2px;
+        background-color: var(--text-primary);
+        animation: cursorBlink 1.05s steps(1, end) infinite;
+      }
+
+      @keyframes cursorBlink {
+        0%,
+        49% {
+          opacity: 1;
+        }
+        50%,
+        100% {
+          opacity: 0;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .page-shell {
+          padding: 0.9rem 0.65rem 2rem;
+        }
+
+        .terminal-body {
+          padding: 1.15rem 1rem 1.5rem;
+          font-size: 0.84rem;
+          line-height: 1.55;
+        }
+
+        .terminal-spacer {
+          width: 34px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .terminal-window,
+        .line-row {
+          animation: none !important;
+          opacity: 1 !important;
+          transform: none !important;
+          clip-path: none !important;
+        }
+
+        .cursor-block {
+          animation: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="terminal-window" aria-label="Aman Kumar Rishav terminal intro">
+        <header class="terminal-chrome">
+          <div class="terminal-dots" aria-hidden="true">
+            <span class="dot dot-red"></span>
+            <span class="dot dot-yellow"></span>
+            <span class="dot dot-green"></span>
+          </div>
+          <div class="terminal-title">guest@odysseius: ~</div>
+          <div class="terminal-spacer" aria-hidden="true"></div>
+        </header>
+        <div class="terminal-body" id="terminal-body"></div>
+      </section>
+    </main>
+
+    <script>
+      (() => {
+        const PROFILE = {
+          user: 'guest',
+          host: 'odysseius',
+          homeDir: '/home/amankrrishav/',
+          rootName: 'amankrrishav',
+          unameOutput: 'ug at sir m. visvesvaraya institute of technology, bengaluru',
+          introFile: 'intro.txt',
+          interests: ['Backend Systems', 'LLM Evals & Agents'],
+          projects: [
+            {
+              date: 'Dec 2026',
+              name: 'Thesis Vault API',
+              url: 'https://github.com/amankrrishav/thesis-vault-api',
+              summary: 'FastAPI & PostgreSQL stock research API',
+            },
+          ],
+          contacts: [
+            { label: 'github', href: 'https://github.com/amankrrishav', external: true },
+            { label: 'linkedin', href: 'https://www.linkedin.com/in/oakgrovian', external: true },
+            { label: 'gmail', href: 'mailto:amankrrishav@gmail.com', external: false },
+          ],
+        };
+
+        const DIVIDER = '===============';
+        const body = document.getElementById('terminal-body');
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        const el = (tag, cls, text) => {
+          const node = document.createElement(tag);
+          if (cls) node.className = cls;
+          if (text !== undefined) node.textContent = text;
+          return node;
+        };
+
+        const link = (text, href, external) => {
+          const a = el('a', 'terminal-link', text);
+          a.href = href;
+          if (external) {
+            a.target = '_blank';
+            a.rel = 'noopener noreferrer';
+          }
+          return a;
+        };
+
+        const makePrompt = (text = '', showCursor = false) => {
+          const row = el('div', 'line-row prompt-line');
+          const cmd = el('span', 'command-text', text);
+          const cursor = showCursor ? el('span', 'cursor-block') : null;
+          if (cursor) cursor.setAttribute('aria-hidden', 'true');
+          row.append(
+            el('span', 'prompt-user', `${PROFILE.user}@${PROFILE.host}`),
+            el('span', 'prompt-colon', ':'),
+            el('span', 'prompt-tilde', '~'),
+            el('span', 'prompt-dollar', '$ '),
+            cmd
+          );
+          if (cursor) row.append(cursor);
+          return { row, cmd, cursor };
+        };
+
+        const buildProjects = () =>
+          PROFILE.projects.map((p) => {
+            const row = el('div', 'line-row');
+            row.append(
+              el('span', 'project-date', `[${p.date}] `),
+              link(p.name, p.url, true),
+              el('span', 'project-summary', `, ${p.summary}`)
+            );
+            return row;
+          });
+
+        const buildContacts = () => {
+          const row = el('div', 'line-row contact-list');
+          PROFILE.contacts.forEach((c) => row.append(link(`[${c.label}]`, c.href, c.external)));
+          return row;
+        };
+
+        const buildInterests = () => {
+          const row = el('div', 'line-row');
+          const formatted = `[${PROFILE.interests.map((i) => `'${i}'`).join(', ')}]`;
+          row.append(el('span', 'var-key', 'interests='), el('span', 'var-value', formatted));
+          return row;
+        };
+
+        const sectionHeader = (title, topDelay = 45) => [
+          { type: 'node', build: () => el('div', 'line-row section-bar', DIVIDER), delay: topDelay },
+          { type: 'node', build: () => el('div', 'line-row section-heading', title), delay: 45 },
+          { type: 'node', build: () => el('div', 'line-row section-bar', DIVIDER), delay: 45 },
+        ];
+
+        const steps = [
+          { type: 'cmd', text: 'grep "root" /etc/group' },
+          { type: 'node', build: () => el('div', 'line-row output-root', PROFILE.rootName), delay: 90 },
+          { type: 'gap', delay: 80 },
+          { type: 'cmd', text: 'uname -a' },
+          { type: 'node', build: () => el('div', 'line-row output-uname', PROFILE.unameOutput), delay: 90 },
+          { type: 'gap', delay: 80 },
+          { type: 'cmd', text: `cd ${PROFILE.homeDir} && ls` },
+          { type: 'node', build: () => el('div', 'line-row output-file', PROFILE.introFile), delay: 90 },
+          { type: 'gap', delay: 80 },
+          { type: 'cmd', text: `cat ${PROFILE.introFile}` },
+          ...sectionHeader('ROOT VARIABLES', 75),
+          { type: 'gap', delay: 45 },
+          { type: 'node', build: buildInterests, delay: 75 },
+          { type: 'gap', delay: 65 },
+          ...sectionHeader('PROJECTS'),
+          { type: 'gap', delay: 45 },
+          ...buildProjects().map((node) => ({ type: 'node', build: () => node, delay: 75 })),
+          { type: 'gap', delay: 65 },
+          ...sectionHeader('CONTACT'),
+          { type: 'node', build: buildContacts, delay: 75 },
+          { type: 'gap', delay: 60 },
+          { type: 'idle' },
+        ];
+
+        const appendStep = (step) => {
+          if (step.type === 'gap') body.append(el('div', 'block-gap'));
+          else if (step.type === 'cmd') body.append(makePrompt(step.text, false).row);
+          else if (step.type === 'idle') body.append(makePrompt('', true).row);
+          else body.append(step.build());
+        };
+
+        if (reduced) {
+          steps.forEach(appendStep);
+          return;
+        }
+
+        let idx = 0;
+        const runNext = () => {
+          if (idx >= steps.length) return;
+          const step = steps[idx++];
+
+          if (step.type === 'cmd') {
+            const { row, cmd, cursor } = makePrompt('', true);
+            body.append(row);
+            let charIdx = 0;
+            const typeChar = () => {
+              if (charIdx < step.text.length) {
+                cmd.textContent = step.text.slice(0, ++charIdx);
+                window.setTimeout(typeChar, 15);
+              } else {
+                cursor.remove();
+                window.setTimeout(runNext, 70);
+              }
+            };
+            typeChar();
+            return;
+          }
+
+          appendStep(step);
+          if (step.type !== 'idle') {
+            window.setTimeout(runNext, step.delay ?? 60);
+          }
+        };
+
+        window.setTimeout(runNext, 420);
+      })();
+    </script>
+  </body>
+</html>
